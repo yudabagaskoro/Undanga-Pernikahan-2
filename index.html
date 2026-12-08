@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Wedding of Ucok & Butet — Vespera Invitation</title>
+
+  <!-- META OPEN GRAPH WHATSAPP -->
+  <meta name="description" content="Ketuk tautan ini untuk membuka undangan digital & konfirmasi kehadiran.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vesperainvitation.vercel.app/">
+  <meta property="og:site_name" content="Vespera Invitation">
+  <meta property="og:title" content="The Wedding of Ucok & Butet">
+  <meta property="og:description" content="Minggu, 18 April 2027 • Kepada Yth. Bapak/Ibu/Saudara/i, kami mengundang Anda untuk hadir di hari bahagia kami.">
+  <meta property="og:image" content="https://vesperainvitation.vercel.app/gambar/banner (3).jpg">
+  <meta property="og:image:secure_url" content="https://vesperainvitation.vercel.app/gambar/banner (3).jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="1067">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sage-dark: #3B4D3E;
+      --sage-mid: #5A705E;
+      --sage-light: #E8EDE7;
+      --cream-bg: #FAF8F3;
+      --gold: #C5A059;
+      --gold-light: #E6D3A7;
+      --text-main: #2D352E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E5E8E3;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+
+    /* Container Mobile-First */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--cream-bg);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(34, 46, 36, 0.15);
+      overflow-x: hidden;
+    }
+
+    /* Tekstur Kertas Halus */
+    .paper-texture {
+      background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    /* Bingkai Arch / Kubah */
+    .arch-frame {
+      border-radius: 180px 180px 24px 24px;
+      border: 2px solid var(--gold);
+      padding: 6px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(59, 77, 62, 0.12);
+    }
+    .arch-frame img {
+      border-radius: 174px 174px 18px 18px;
+    }
+
+    /* Animasi Goyang Bunga Halus & Simetris */
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(2.5deg) translateY(-3px); }
+    }
+    @keyframes swaySlowMirror {
+      0%, 100% { transform: scaleX(-1) rotate(0deg) translateY(0); }
+      50% { transform: scaleX(-1) rotate(2.5deg) translateY(-3px); }
+    }
+    .floral-sway {
+      animation: swaySlow 6s ease-in-out infinite;
+      transform-origin: 0% 100%;
+    }
+    .floral-sway-right {
+      animation: swaySlowMirror 7s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+
+    /* Animasi Kelopak Jatuh */
+    @keyframes floatPetal {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    .petal {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 30;
+      animation: floatPetal linear infinite;
+    }
+
+    /* Kartu Ornamen */
+    .ornate-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 10px 28px rgba(59, 77, 62, 0.07);
+    }
+
+/* Transisi Zoom-In Blur Saat Cover Dibuka */
+    #cover-overlay {
+      transform: scale(1);
+      filter: blur(0px);
+      opacity: 1;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 1s ease-out,
+                  opacity 0.95s ease-out !important;
+      will-change: transform, filter, opacity;
+    }
+    #cover-overlay.cover-opened {
+      transform: scale(1.18) !important;
+      filter: blur(14px) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    /* Animasi Isi Undangan Muncul dari Blur ke Fokus Tajam */
+    .reveal-hero {
+      opacity: 0;
+      transform: scale(0.95);
+      filter: blur(8px);
+      transition: opacity 1.1s ease-out 0.2s,
+                  transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+                  filter 1s ease-out 0.2s !important;
+    }
+    .reveal-hero.is-visible {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+      filter: blur(0px) !important;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      line-height: 2.1;
+    }
+
+    /* Animasi Tombol Musik Berputar Saat Play */
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-spinning {
+      animation: spinDisc 4s linear infinite;
+      box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.25), 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- DEKORASI SVG BUNGA (Disimpan tersembunyi untuk dipakai ulang di banyak tempat) -->
+  <svg width="0" height="0" class="hidden">
+    <defs>
+      <g id="floral-corner">
+        <!-- Ranting & Daun Sage -->
+        <path d="M5,145 C25,110 55,80 110,55" stroke="#5A705E" stroke-width="2" fill="none"/>
+        <path d="M20,130 C10,105 22,85 40,95 C35,112 28,122 20,130 Z" fill="#7D9681"/>
+        <path d="M45,105 C40,78 58,62 72,76 C65,92 55,100 45,105 Z" fill="#5A705E"/>
+        <path d="M72,82 C75,55 95,45 105,60 C95,74 84,80 72,82 Z" fill="#8FA893"/>
+        <path d="M35,125 C58,125 75,112 65,98 C50,102 42,115 35,125 Z" fill="#6E8672"/>
+        <path d="M68,98 C92,102 110,90 100,76 C86,80 76,89 68,98 Z" fill="#A3B9A6"/>
+        <!-- Ranting Emas -->
+        <path d="M12,140 C45,125 85,115 125,110" stroke="#C5A059" stroke-width="1.3" fill="none" stroke-dasharray="3 2"/>
+        <circle cx="95" cy="113" r="3" fill="#C5A059"/>
+        <circle cx="112" cy="111" r="2.5" fill="#C5A059"/>
+        <circle cx="126" cy="109" r="2" fill="#C5A059"/>
+        <!-- Bunga Utama Cream & Gold -->
+        <g transform="translate(26, 118)">
+          <circle cx="0" cy="-12" r="10" fill="#F3E7D3"/>
+          <circle cx="11" cy="-4" r="10" fill="#EFE0C6"/>
+          <circle cx="7" cy="10" r="10" fill="#F5EBDC"/>
+          <circle cx="-7" cy="10" r="10" fill="#EFE0C6"/>
+          <circle cx="-11" cy="-4" r="10" fill="#F3E7D3"/>
+          <circle cx="0" cy="0" r="6" fill="#C5A059"/>
+          <circle cx="0" cy="0" r="2.5" fill="#FFFDF9"/>
+        </g>
+        <!-- Bunga Sekunder -->
+        <g transform="translate(62, 86) scale(0.75)">
+          <circle cx="0" cy="-11" r="9" fill="#FFFDF9" stroke="#E6D3A7" stroke-width="1"/>
+          <circle cx="10" cy="-3" r="9" fill="#F7EFE1" stroke="#E6D3A7" stroke-width="1"/>
+          <circle cx="6" cy="9" r="9" fill="#FFFDF9" stroke="#E6D3A7" stroke-width="1"/>
+          <circle cx="-6" cy="9" r="9" fill="#F7EFE1" stroke="#E6D3A7" stroke-width="1"/>
+          <circle cx="-10" cy="-3" r="9" fill="#FFFDF9" stroke="#E6D3A7" stroke-width="1"/>
+          <circle cx="0" cy="0" r="5" fill="#C5A059"/>
+        </g>
+      </g>
+
+      <g id="divider-ornament">
+        <line x1="10" y1="15" x2="115" y2="15" stroke="#C5A059" stroke-width="1" opacity="0.6"/>
+        <line x1="165" y1="15" x2="270" y2="15" stroke="#C5A059" stroke-width="1" opacity="0.6"/>
+        <path d="M140,6 L149,15 L140,24 L131,15 Z" fill="none" stroke="#C5A059" stroke-width="1.3"/>
+        <circle cx="140" cy="15" r="2.5" fill="#5A705E"/>
+        <path d="M124,15 C118,9 112,11 115,15 C112,19 118,21 124,15 Z" fill="#7D9681"/>
+        <path d="M156,15 C162,9 168,11 165,15 C168,19 162,21 156,15 Z" fill="#7D9681"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="app-shell paper-texture" id="app">
+
+    <!-- 1. COVER / SAMPUL PEMBUKA -->
+    <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#2C3A2E]/95">
+      <div class="w-full max-w-[480px] h-full relative flex flex-col items-center justify-between py-8 px-6 text-center bg-[#FAF8F3] paper-texture overflow-hidden">
+        
+        <!-- Ornamen Bunga 4 Sudut Cover -->
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 left-0 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 right-0 -scale-x-100 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 left-0 floral-sway pointer-events-none"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 right-0 floral-sway-right pointer-events-none"><use href="#floral-corner"/></svg>
+
+        <div class="relative z-10 mt-14">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-[#5A705E] font-semibold">The Wedding Celebration of</p>
+        </div>
+
+        <!-- Bingkai Arch Foto Cover -->
+        <div class="relative z-10 my-auto flex flex-col items-center">
+          <div class="arch-frame w-48 h-60 mb-4 overflow-hidden">
+            <img src="gambar/banner (3).jpg" alt="Mempelai" class="w-full h-full object-cover">
+          </div>
+
+          <h1 class="font-script text-5xl text-[#3B4D3E] leading-tight" id="cover-couple">Ucok & Butet</h1>
+          <p class="font-serif-elegant text-sm tracking-widest text-[#8C6D32] font-semibold mt-1" id="cover-date">MINGGU, 18 APRIL 2027</p>
+        </div>
+
+        <!-- Kotak Nama Tamu & Tombol Buka -->
+        <div class="relative z-10 w-full max-w-xs mb-12 bg-white/95 border border-[#C5A059]/50 rounded-2xl p-4 shadow-sm backdrop-blur-sm">
+          <p class="text-[11px] text-stone-500">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <p class="font-serif-elegant text-xl font-bold text-[#3B4D3E] my-1" id="guest-name-display">Tamu Undangan</p>
+          <button onclick="openInvitation()" class="mt-2 w-full py-2.5 px-5 rounded-full bg-[#3B4D3E] hover:bg-[#2C3A2E] text-[#FAF8F3] text-xs font-semibold tracking-wider uppercase shadow-md transition flex items-center justify-center gap-2">
+            <span>✉</span> Buka Undangan
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOMBOL MUSIK MELAYANG -->
+    <button id="music-btn" onclick="toggleMusic()" aria-label="Putar atau Jeda Musik" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#3B4D3E] text-[#E6D3A7] border-2 border-[#C5A059] shadow-lg flex items-center justify-center transition-all duration-300">
+      <!-- Ikon Pause (Muncul saat lagu aktif) -->
+      <svg id="icon-pause" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+        <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+      </svg>
+      <!-- Ikon Play (Muncul saat lagu dijeda) -->
+      <svg id="icon-play" class="w-4 h-4 fill-current hidden ml-0.5" viewBox="0 0 24 24">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+      </svg>
+    </button>
+    <audio id="bg-music" loop>
+      <source src="beautifulinwhite.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 2. HERO / HEADER UTAMA -->
+    <section id="hero-section" class="reveal-hero relative pt-24 pb-10 px-6 text-center overflow-hidden">
+      <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 left-0 -scale-y-100 pointer-events-none opacity-85"><use href="#floral-corner"/></svg>
+      <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 right-0 -scale-x-100 -scale-y-100 pointer-events-none opacity-85"><use href="#floral-corner"/></svg>
+
+      <div class="relative z-10">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#5A705E] font-semibold">We Are Getting Married</p>
+        <h2 class="font-script text-5xl text-[#3B4D3E] mt-2" id="hero-couple">Ucok & Butet</h2>
+      </div>
+
+<div class="arch-frame w-60 h-76 mx-auto mt-6 mb-10 overflow-hidden relative z-10">
+        <img src="gambar/banner (3).jpg" alt="Foto Utama" class="w-full h-72 object-cover">
+      </div>
+
+      <p dir="rtl" lang="ar" class="font-arabic text-base text-[#3B4D3E] max-w-xs mx-auto mb-4 relative z-10 px-2">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+      </p>
+
+      <p class="font-serif-elegant text-lg italic text-stone-600 max-w-xs mx-auto relative z-10">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram di sampingnya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+      </p>
+      <p class="text-xs font-bold tracking-widest text-[#8C6D32] mt-2 relative z-10">QS. AR-RUM : 21</p>
+
+      <svg class="w-72 h-8 mx-auto mt-6"><use href="#divider-ornament"/></svg>
+    </section>
+
+    <!-- 3. PROFIL MEMPELAI -->
+    <section class="px-6 py-6 text-center">
+      <p class="font-serif-elegant text-lg font-semibold text-[#3B4D3E]">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="text-xs text-stone-600 leading-relaxed mt-1 mb-6">
+        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+      </p>
+
+      <!-- Mempelai Pria -->
+      <div class="ornate-card pt-6 px-6 pb-12 mb-5 overflow-hidden">
+        <svg viewBox="0 0 150 150" class="w-24 h-24 absolute bottom-0 left-0 pointer-events-none opacity-65"><use href="#floral-corner"/></svg>
+        <div class="relative z-10">
+          <div class="w-32 h-32 mx-auto rounded-full p-1 border-2 border-[#C5A059] mb-3 overflow-hidden">
+            <img src="gambar/pria (1).jpg" alt="Mempelai Pria" class="w-full h-full object-cover rounded-full">
+          </div>
+          <h3 class="font-script text-4xl text-[#3B4D3E]" id="groom-name">Ucok Pratama, S.Kom</h3>
+          <p class="text-xs text-stone-500 mt-1">Putra Pertama dari</p>
+          <p class="text-xs font-semibold text-stone-700" id="groom-parents">Bpk. H. Sulaiman & Ibu Hj. Aminah</p>
+        </div>
+      </div>
+
+      <div class="font-script text-4xl text-[#C5A059] my-2">&</div>
+
+      <!-- Mempelai Wanita -->
+      <div class="ornate-card pt-6 px-6 pb-12 mt-3 overflow-hidden">
+        <svg viewBox="0 0 150 150" class="w-24 h-24 absolute bottom-0 right-0 -scale-x-100 pointer-events-none opacity-65"><use href="#floral-corner"/></svg>
+        <div class="relative z-10">
+          <div class="w-32 h-32 mx-auto rounded-full p-1 border-2 border-[#C5A059] mb-3 overflow-hidden">
+            <img src="gambar/wanita (2).jpg" alt="Mempelai Wanita" class="w-full h-full object-cover rounded-full">
+          </div>
+          <h3 class="font-script text-4xl text-[#3B4D3E]" id="bride-name">Butet Maharani, S.E</h3>
+          <p class="text-xs text-stone-500 mt-1">Putri Kedua dari</p>
+          <p class="text-xs font-semibold text-stone-700" id="bride-parents">Bpk. Drs. Hendra & Ibu Kartini</p>
+        </div>
+      </div>
+
+      <svg class="w-72 h-8 mx-auto mt-8"><use href="#divider-ornament"/></svg>
+    </section>
+
+    <!-- 4. COUNTDOWN & SAVE THE DATE -->
+    <section class="px-6 py-4 text-center">
+      <div class="bg-[#3B4D3E] text-[#FAF8F3] rounded-3xl p-6 shadow-lg relative overflow-hidden border border-[#C5A059]">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#E6D3A7]">Menghitung Hari Bahagia</p>
+        <h3 class="font-serif-elegant text-2xl font-semibold mt-1" id="event-date-title">Minggu, 18 April 2027</h3>
+
+        <div class="grid grid-cols-4 gap-2 my-5">
+          <div class="bg-white/10 rounded-xl py-2.5 border border-[#C5A059]/30">
+            <span id="cd-days" class="block font-serif-elegant text-2xl font-bold text-[#E6D3A7]">00</span>
+            <span class="text-[10px] uppercase tracking-wider">Hari</span>
+          </div>
+          <div class="bg-white/10 rounded-xl py-2.5 border border-[#C5A059]/30">
+            <span id="cd-hours" class="block font-serif-elegant text-2xl font-bold text-[#E6D3A7]">00</span>
+            <span class="text-[10px] uppercase tracking-wider">Jam</span>
+          </div>
+          <div class="bg-white/10 rounded-xl py-2.5 border border-[#C5A059]/30">
+            <span id="cd-mins" class="block font-serif-elegant text-2xl font-bold text-[#E6D3A7]">00</span>
+            <span class="text-[10px] uppercase tracking-wider">Menit</span>
+          </div>
+          <div class="bg-white/10 rounded-xl py-2.5 border border-[#C5A059]/30">
+            <span id="cd-secs" class="block font-serif-elegant text-2xl font-bold text-[#E6D3A7]">00</span>
+            <span class="text-[10px] uppercase tracking-wider">Detik</span>
+          </div>
+        </div>
+
+        <!-- Tombol Save The Date (Rata Tengah & Anti-Error HP) -->
+        <div class="flex justify-center">
+          <a id="btn-save-date" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C5A059] hover:bg-[#b08d49] text-[#1f2921] text-xs font-bold uppercase tracking-wider shadow transition">
+            <span></span> Save The Date
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RANGKAIAN ACARA -->
+    <section class="px-6 py-6 text-center space-y-5">
+      <h2 class="font-script text-4xl text-[#3B4D3E]">Rangkaian Acara</h2>
+
+      <!-- Akad Nikah -->
+      <div class="ornate-card pt-8 px-6 pb-8 overflow-hidden">
+        <svg viewBox="0 0 150 150" class="w-24 h-24 absolute top-0 right-0 -scale-x-100 -scale-y-100 pointer-events-none opacity-65"><use href="#floral-corner"/></svg>
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#E8EDE7] text-[#3B4D3E] text-[10px] font-bold uppercase tracking-widest mb-2">Acara Pertama</span>
+          <h3 class="font-serif-elegant text-2xl font-bold text-[#3B4D3E]">Akad Nikah</h3>
+          <p class="text-xs font-semibold text-[#8C6D32] mt-1">Minggu, 18 April 2027</p>
+          <p class="text-xs font-medium text-stone-500 mt-0.5">Pukul 08.00 - 10.00 WIB</p>
+          <p class="text-xs text-stone-600 mt-3 leading-relaxed">
+            <strong>Masjid Agung Al-Ikhlas</strong><br>
+            Jl. Merdeka No. 45, Kota Pusat
+          </p>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 inline-block px-5 py-2 rounded-full border border-[#3B4D3E] text-[#3B4D3E] hover:bg-[#3B4D3E] hover:text-white text-xs font-semibold transition">
+            Buka Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- Resepsi -->
+      <div class="ornate-card pt-6 px-6 pb-10 overflow-hidden">
+        <svg viewBox="0 0 150 150" class="w-24 h-24 absolute bottom-0 left-0 pointer-events-none opacity-65"><use href="#floral-corner"/></svg>
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#E8EDE7] text-[#3B4D3E] text-[10px] font-bold uppercase tracking-widest mb-2">Acara Kedua</span>
+          <h3 class="font-serif-elegant text-2xl font-bold text-[#3B4D3E]">Resepsi Pernikahan</h3>
+          <p class="text-xs font-semibold text-[#8C6D32] mt-1">Minggu, 18 April 2027</p>
+          <p class="text-xs font-medium text-stone-500 mt-0.5">Pukul 11.00 - 14.00 WIB</p>
+          <p class="text-xs text-stone-600 mt-3 leading-relaxed">
+            <strong>Grand Ballroom Hotel Harmoni</strong><br>
+            Jl. Sudirman Kav. 12, Kota Pusat
+          </p>
+          <a href="https://maps.google.com" target="_blank" class="mt-4 inline-block px-5 py-2 rounded-full border border-[#3B4D3E] text-[#3B4D3E] hover:bg-[#3B4D3E] hover:text-white text-xs font-semibold transition">
+            Buka Google Maps
+          </a>
+        </div>
+      </div>
+
+      <svg class="w-72 h-8 mx-auto pt-2"><use href="#divider-ornament"/></svg>
+    </section>
+
+<!-- 6. GALERI FOTO (Otomatis Ambil Gambar yang Diklik) -->
+    <section class="px-6 py-4 text-center">
+      <h2 class="font-script text-4xl text-[#3B4D3E] mb-4">Galeri Bahagia</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div onclick="openLightbox(this)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#C5A059]/60 shadow-sm h-48 relative">
+          <img src="gambar/prewed 3.jpg" alt="Galeri 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+        </div>
+        <div onclick="openLightbox(this)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#C5A059]/60 shadow-sm h-48 relative">
+          <img src="gambar/prewed2.jpg" alt="Galeri 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+        </div>
+        <div onclick="openLightbox(this)" class="col-span-2 cursor-pointer group rounded-2xl overflow-hidden border border-[#C5A059]/60 shadow-sm h-52 relative">
+          <img src="gambar/prewed4.jpg" alt="Galeri 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL LIGHTBOX ZOOM GALERI -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
+      <button onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white text-lg flex items-center justify-center border border-white/30">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Preview Foto" onclick="event.stopPropagation()" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-[#C5A059] shadow-2xl object-contain transition-transform duration-300 scale-95">
+    </div>
+
+    <!-- 7. AMPLOP DIGITAL -->
+    <section class="px-6 py-6 text-center">
+      <div class="ornate-card p-6">
+        <h2 class="font-script text-4xl text-[#3B4D3E]">Tanda Kasih</h2>
+        <p class="text-xs text-stone-600 mt-1 mb-5 leading-relaxed">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:
+        </p>
+
+        <div class="bg-[#FAF8F3] border border-[#C5A059]/50 rounded-2xl p-4 text-left flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#3B4D3E]">BANK BCA</p>
+            <p class="font-mono text-sm font-bold text-stone-800 mt-0.5" id="rek-1">1234567890</p>
+            <p class="text-[11px] text-stone-500">a.n. Ucok Pratama</p>
+          </div>
+          <button onclick="copyRek('1234567890', this)" class="px-3.5 py-2 rounded-xl bg-[#3B4D3E] text-white text-xs font-semibold">
+            Salin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. UCAPAN & DOA (RSVP) -->
+    <section class="px-6 py-4 text-center">
+      <div class="ornate-card p-6 text-left">
+        <h2 class="font-script text-4xl text-[#3B4D3E] text-center mb-4">Ucapan & Doa</h2>
+        <form onsubmit="submitWish(event)" class="space-y-3">
+          <input type="text" id="wish-name" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-[#3B4D3E]">
+          <select id="wish-status" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-[#3B4D3E]">
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <textarea id="wish-msg" rows="3" required placeholder="Tuliskan ucapan & doa untuk mempelai..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:border-[#3B4D3E]"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#3B4D3E] text-white text-xs font-semibold uppercase tracking-wider">
+            Kirim Ucapan
+          </button>
+        </form>
+
+        <div id="wish-list" class="mt-5 space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER DENGAN ORNAMEN BUNGA BAWAH -->
+    <footer class="relative pt-10 pb-32 px-6 text-center overflow-hidden">
+      <div class="relative z-10">
+        <p class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
+        <h3 class="font-script text-4xl text-[#3B4D3E] mt-4">Ucok & Butet</h3>
+        <p class="text-[10px] uppercase tracking-widest text-stone-400 mt-6">Digital Invitation by Vespera Invitation</p>
+      </div>
+
+      <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 left-0 floral-sway pointer-events-none"><use href="#floral-corner"/></svg>
+      <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 right-0 floral-sway-right pointer-events-none"><use href="#floral-corner"/></svg>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // DATA PERNIKAHAN (Ganti data klien di bagian ini saja)
+    // =========================================================
+    const weddingData = {
+      coupleShort: "Ucok & Butet",
+      groomFull: "Ucok Pratama, S.Kom",
+      groomParents: "Putra Pertama dari Bpk. H. Sulaiman & Ibu Hj. Aminah",
+      brideFull: "Butet Maharani, S.E",
+      brideParents: "Putri Kedua dari Bpk. Drs. Hendra & Ibu Kartini",
+      dateText: "Minggu, 18 April 2027",
+      eventISOStart: "2027-04-18T08:00:00+07:00",
+      eventISOEnd: "2027-04-18T14:00:00+07:00",
+      locationTitle: "Grand Ballroom Hotel Harmoni, Jl. Sudirman Kav. 12",
+      description: "Undangan Pernikahan Ucok & Butet. Kehadiran dan doa restu Anda adalah kebahagiaan bagi kami."
+    };
+
+    // 1. Ambil Nama Tamu dari URL (?to=...)
+    const params = new URLSearchParams(window.location.search);
+    const guestName = params.get('to');
+    if (guestName) {
+      document.getElementById('guest-name-display').textContent = guestName;
+      document.getElementById('wish-name').value = guestName;
+    }
+
+    // 2. Setup Save The Date Google Calendar (Anti-Error HP)
+    function formatGCalDate(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+    const startObj = new Date(weddingData.eventISOStart);
+    const endObj = new Date(weddingData.eventISOEnd);
+    const gCalUrl = `https://calendar.google.com/calendar/u/0/r/eventedit?text=${encodeURIComponent('Pernikahan ' + weddingData.coupleShort)}&dates=${formatGCalDate(startObj)}/${formatGCalDate(endObj)}&details=${encodeURIComponent(weddingData.description)}&location=${encodeURIComponent(weddingData.locationTitle)}`;
+    document.getElementById('btn-save-date').href = gCalUrl;
+
+    // 3. Buka Undangan & Efek Kelopak Bunga
+    let isPlaying = false;
+    function updateMusicUI(playing) {
+      const btn = document.getElementById('music-btn');
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+
+      if (playing) {
+        btn.classList.add('music-spinning');
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+      } else {
+        btn.classList.remove('music-spinning');
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+      }
+    }
+
+    function openInvitation() {
+      const cover = document.getElementById('cover-overlay');
+      const hero = document.getElementById('hero-section');
+
+      requestAnimationFrame(() => {
+        cover.classList.add('cover-opened');
+        if (hero) {
+          hero.classList.add('is-visible');
+        }
+      });
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+      }, 1150);
+
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      btn.classList.remove('hidden');
+
+      audio.play().then(() => {
+        isPlaying = true;
+        updateMusicUI(true);
+      }).catch(() => {
+        isPlaying = false;
+        updateMusicUI(false);
+      });
+
+      startPetals();
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById('bg-music');
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        updateMusicUI(false);
+      } else {
+        audio.play();
+        isPlaying = true;
+        updateMusicUI(true);
+      }
+    }
+
+    function startPetals() {
+      const app = document.getElementById('app');
+      for (let i = 0; i < 10; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (7 + Math.random() * 6) + 's';
+        petal.style.animationDelay = (Math.random() * 5) + 's';
+        petal.innerHTML = `<svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 0 C16 6 16 14 10 20 C4 14 4 6 10 0 Z" fill="#C5A059" opacity="0.35"/></svg>`;
+        app.appendChild(petal);
+      }
+    }
+
+    // 4. Countdown Timer
+    const targetTime = startObj.getTime();
+    setInterval(() => {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) return;
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+
+    // 5. Copy Nomor Rekening
+    function copyRek(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Tersalin!';
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+
+   // 6. Buku Tamu & RSVP Terhubung ke Google Sheets
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpdcAOocFB2l-ZBDJgA3bIHz8-Uu3SaW12RV3_OcsLvvenr-4PmCIP_yrxwVVsiDxg/exec";
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderWishes(wishArray) {
+      const list = document.getElementById('wish-list');
+      if (!wishArray || wishArray.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-stone-400 py-4">Belum ada ucapan. Jadilah yang pertama mengirimkan doa!</p>`;
+        return;
+      }
+
+      list.innerHTML = wishArray.map(w => `
+        <div class="bg-white/95 border border-[#C5A059]/35 border-l-4 border-l-[#3B4D3E] rounded-xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif-elegant font-bold text-base text-[#3B4D3E] leading-tight">${escapeHTML(w.name)}</span>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#E8EDE7] text-[#3B4D3E] font-semibold tracking-wide shrink-0">${escapeHTML(w.status)}</span>
+          </div>
+          <p class="font-serif-elegant italic text-[15px] text-stone-600 leading-relaxed mt-1.5">"${escapeHTML(w.msg)}"</p>
+        </div>
+      `).join('');
+    }
+
+    // Ambil daftar ucapan dari Google Sheets saat halaman dibuka
+    async function loadWishes() {
+      const list = document.getElementById('wish-list');
+      list.innerHTML = `<p class="text-center text-xs text-stone-400 py-4">Memuat ucapan & doa...</p>`;
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        renderWishes(data);
+      } catch (err) {
+        list.innerHTML = `<p class="text-center text-xs text-stone-400 py-4">Gagal memuat ucapan. Periksa koneksi internet.</p>`;
+      }
+    }
+
+    // Kirim ucapan baru ke Google Sheets
+    async function submitWish(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+
+      const payload = {
+        name: document.getElementById('wish-name').value.trim(),
+        status: document.getElementById('wish-status').value,
+        msg: document.getElementById('wish-msg').value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('wish-msg').value = '';
+        // Muat ulang daftar ucapan dari spreadsheet setelah terkirim
+        setTimeout(loadWishes, 800);
+      } catch (err) {
+        alert("Maaf, gagal mengirim ucapan. Silakan coba lagi.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    loadWishes();
+
+// 7. Lightbox Zoom Galeri Foto (Otomatis sesuai src gambar yang diklik)
+    function openLightbox(el) {
+      const clickedImg = el.querySelector('img');
+      if (!clickedImg) return;
+
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      img.src = clickedImg.src;
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        img.classList.remove('scale-95');
+        img.classList.add('scale-100');
+      });
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      modal.classList.add('opacity-0');
+      img.classList.remove('scale-100');
+      img.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        img.src = '';
+      }, 300);
+    }
+  </script>
+</body>
+</html>
