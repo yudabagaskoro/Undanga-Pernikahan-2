@@ -214,37 +214,40 @@
 
   <div class="app-shell paper-texture" id="app">
 
-    <!-- 1. COVER / SAMPUL PEMBUKA -->
+<!-- 1. COVER / SAMPUL PEMBUKA -->
     <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#2C3A2E]/95">
-      <div class="w-full max-w-[480px] h-full relative flex flex-col items-center justify-between py-6 px-6 text-center bg-[#FAF8F3] paper-texture overflow-hidden">
+      <div class="w-full max-w-[480px] h-[100dvh] relative flex flex-col items-center justify-evenly py-10 px-6 text-center bg-[#FAF8F3] paper-texture overflow-hidden">
         
         <!-- Ornamen Bunga 4 Sudut Cover -->
-        <svg viewBox="0 0 150 150" class="w-28 h-28 absolute top-0 left-0 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
-        <svg viewBox="0 0 150 150" class="w-28 h-28 absolute top-0 right-0 -scale-x-100 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
-        <svg viewBox="0 0 150 150" class="w-28 h-28 absolute bottom-0 left-0 floral-sway pointer-events-none"><use href="#floral-corner"/></svg>
-        <svg viewBox="0 0 150 150" class="w-28 h-28 absolute bottom-0 right-0 floral-sway-right pointer-events-none"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 left-0 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute top-0 right-0 -scale-x-100 -scale-y-100 pointer-events-none opacity-90"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 left-0 floral-sway pointer-events-none"><use href="#floral-corner"/></svg>
+        <svg viewBox="0 0 150 150" class="w-32 h-32 absolute bottom-0 right-0 floral-sway-right pointer-events-none"><use href="#floral-corner"/></svg>
 
-        <div class="relative z-10 mt-10">
+        <!-- Judul Atas -->
+        <div class="relative z-10 pt-2">
           <p class="text-[11px] uppercase tracking-[0.28em] text-[#5A705E] font-semibold">The Wedding Celebration of</p>
         </div>
 
-        <!-- Bingkai Arch Foto Cover -->
-        <div class="relative z-10 my-auto flex flex-col items-center">
-          <div class="arch-frame w-44 h-56 mb-4 overflow-hidden">
+        <!-- Bingkai Arch Foto Cover & Nama -->
+        <div class="relative z-10 flex flex-col items-center my-1">
+          <div class="arch-frame w-52 h-64 mb-4 overflow-hidden">
             <img src="gambar/prewedding 1.jpeg" alt="Mempelai" class="w-full h-full object-cover">
           </div>
 
-          <h1 class="font-script text-4xl text-[#3B4D3E] leading-tight" id="cover-couple">Trijoko & Ika</h1>
-          <p class="font-serif-elegant text-xs tracking-widest text-[#8C6D32] font-semibold mt-1" id="cover-date">SABTU, 26 DESEMBER 2026</p>
+          <h1 class="font-script text-5xl text-[#3B4D3E] leading-tight" id="cover-couple">Trijoko & Ika</h1>
+          <p class="font-serif-elegant text-sm tracking-widest text-[#8C6D32] font-semibold mt-1" id="cover-date">SABTU, 26 DESEMBER 2026</p>
         </div>
 
         <!-- Kotak Nama Tamu & Tombol Buka -->
-        <div class="relative z-10 w-full max-w-xs mb-10 bg-white/95 border border-[#C5A059]/50 rounded-2xl p-4 shadow-sm backdrop-blur-sm">
-          <p class="text-[11px] text-stone-500">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-          <p class="font-serif-elegant text-xl font-bold text-[#3B4D3E] my-1" id="guest-name-display">Tamu Undangan</p>
-          <button onclick="openInvitation()" class="mt-2 w-full py-2.5 px-5 rounded-full bg-[#3B4D3E] hover:bg-[#2C3A2E] text-[#FAF8F3] text-xs font-semibold tracking-wider uppercase shadow-md transition flex items-center justify-center gap-2">
-            <span>✉</span> Buka Undangan
-          </button>
+        <div class="relative z-10 w-full max-w-[300px] pb-2">
+          <div class="bg-white/95 border border-[#C5A059]/55 rounded-2xl p-4 shadow-md backdrop-blur-sm">
+            <p class="text-[11px] text-stone-500">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <p class="font-serif-elegant text-xl font-bold text-[#3B4D3E] my-1" id="guest-name-display">Tamu Undangan</p>
+            <button onclick="openInvitation()" class="mt-2.5 w-full py-2.5 px-5 rounded-full bg-[#3B4D3E] hover:bg-[#2C3A2E] text-[#FAF8F3] text-xs font-semibold tracking-wider uppercase shadow-md transition flex items-center justify-center gap-2">
+              <span>✉</span> Buka Undangan
+            </button>
+          </div>
         </div>
 
       </div>
